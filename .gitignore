@@ -1,0 +1,9 @@
+# Prevent accidentally committing proprietary Samsung ISOs or firmware binaries
+*.iso
+*.img
+*.enc
+fumagician
+bzImage
+initrd
+*_Linux/
+*_UEFI.iso
