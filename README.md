@@ -1,5 +1,7 @@
 # Samsung SSD Firmware ISO → UEFI Bootable Converter
 
+**Disclaimer** Made with Google Antigravity.
+
 Converts official Samsung SSD firmware update ISOs (tested on **Samsung SSD 990 PRO `8B2QJXD7`**) into **UEFI + Legacy BIOS hybrid bootable ISOs** on Windows, with zero external dependencies.
 
 > **Note:** This repository does **not** include any Samsung firmware or binaries. Download the official ISO directly from [Samsung's Semiconductor Download Center](https://semiconductor.samsung.com/consumer-storage/support/tools/) and run this script on your own copy.
@@ -45,6 +47,7 @@ Inspecting Samsung's official `Samsung_SSD_990_PRO_8B2QJXD7.iso` reveals five se
    This generates `Samsung_SSD_990_PRO_8B2QJXD7_UEFI.iso` in the same folder and verifies that `bzImage` and `initrd` match their original SHA-256 hashes.
 
 3. Flash the generated `*_UEFI.iso` to a USB drive using **Rufus** (GPT / UEFI non-CSM, ISO or DD mode), **Ventoy**, or **BalenaEtcher** (or simply copy all files from the ISO onto a FAT32-formatted USB drive).
+(I used Ventoy)
 
 ---
 
@@ -63,9 +66,10 @@ Because Samsung's 2022 Linux 5.15.39 kernel is unsigned, built without `CONFIG_X
 ### Flashing & Cleanup
 
 1. Boot the USB drive in **UEFI mode**.
-2. Choose **Option 1 (`UEFI EFI-Stub + efi=noruntime - Recommended`)** in the GRUB menu.
-3. Complete the firmware update inside Samsung's `fumagician` utility and reboot/power cycle as prompted.
-4. **Re-enable** Secure Boot, x2APIC, IOMMU / VT-d, Resizable BAR / Above 4G Decoding, and Intel VMD (if your Windows installation relies on it) before booting back into Windows.
+2. Ventoy memdisk mode
+3. Choose **Option 1 (`UEFI EFI-Stub + efi=noruntime - Recommended`)** in the GRUB menu.
+4. Complete the firmware update inside Samsung's `fumagician` utility and reboot/power cycle as prompted.
+5. **Re-enable** Secure Boot, x2APIC, IOMMU / VT-d, Resizable BAR / Above 4G Decoding, and Intel VMD (if your Windows installation relies on it) before booting back into Windows.
 
 ---
 
